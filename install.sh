@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Lives at the repo root on purpose: mirrors the owner's apple-design-skills repo layout.
-# Install the sigma-designs skill family for BOTH Claude Code (~/.claude/skills)
+# Install the tuff-designs skill family for BOTH Claude Code (~/.claude/skills)
 # and Codex (~/.agents/skills) on macOS / Linux, via symlinks (so `git pull` propagates).
-# Re-runnable. Upgrades an old copied `sigma-designs` folder (moved to a backup OUTSIDE the
-# skills dir, since backups inside a skills dir still load as skills); never touches other files.
+# Re-runnable. Removes links left under retired names and moves an old copied `sigma-designs`
+# folder to a backup OUTSIDE the skills dir (backups inside a skills dir still load as skills);
+# never touches other files.
 set -euo pipefail
 
 SCRIPT_DIR="$(dirname "$0")"
@@ -12,11 +13,15 @@ REPO_SKILLS="$(cd "$SCRIPT_DIR/skills" && pwd)"
 STAMP="$(date +%Y%m%d-%H%M%S)"
 SKIPPED=()
 
-# Skill names this repo used before the styles were renamed (2026-12). Old symlinks with
-# these names are removed when they point at this repo or dangle into a skills/ folder.
-LEGACY_NAMES=(sigma-designs-dashboard akademiya-ai-school-design sparkle-express-design)
+# Skill names this repo used before (2026-12 renames: project names -> style names, then
+# Sigma Designs -> Tuff Designs). Old symlinks with these names are removed when they point at
+# this repo or dangle into a skills/ folder.
+LEGACY_NAMES=(
+  sigma-designs sigma-designs-dashboard sigma-designs-glass-console sigma-designs-living-glass
+  sigma-designs-sky-velvet sigma-designs-sketchbook akademiya-ai-school-design sparkle-express-design
+)
 
-# True for the pre-family skill: name: sigma-designs frontmatter + orb-recipe.md beside it.
+# True for the July single-skill copy: name: sigma-designs frontmatter + orb-recipe.md beside it.
 is_old_family_copy() {
   [ -f "$1/SKILL.md" ] && [ -f "$1/orb-recipe.md" ] && grep -qE '^name:[[:space:]]*sigma-designs[[:space:]]*$' "$1/SKILL.md"
 }
@@ -28,11 +33,20 @@ for T in "$HOME/.claude/skills" "$HOME/.agents/skills"; do
   echo "Target: $T"
   for legacy in "${LEGACY_NAMES[@]}"; do
     link="$T/$legacy"
-    [ -L "$link" ] || continue
-    old="$(readlink "$link")"
-    if [ "$old" = "$REPO_SKILLS/$legacy" ] || { [ ! -e "$link" ] && [[ "$old" == */skills/"$legacy" ]]; }; then
-      rm "$link"
-      echo "  removed renamed (was -> $old): $legacy"
+    if [ -L "$link" ]; then
+      old="$(readlink "$link")"
+      if [ "$old" = "$REPO_SKILLS/$legacy" ] || { [ ! -e "$link" ] && [[ "$old" == */skills/"$legacy" ]]; }; then
+        rm "$link"
+        echo "  removed renamed (was -> $old): $legacy"
+      fi
+    elif [ -d "$link" ] && [ "$legacy" = "sigma-designs" ] && is_old_family_copy "$link"; then
+      mkdir -p "$BACKUP_ROOT"
+      dest="$BACKUP_ROOT/$legacy.pre-family-$STAMP"
+      mv "$link" "$dest"
+      echo "  backed up old copy: $link -> $dest"
+    elif [ -e "$link" ]; then
+      echo "  skip (not ours, retired name): $link" >&2
+      SKIPPED+=("$link")
     fi
   done
   for d in "$REPO_SKILLS"/*/; do
@@ -48,13 +62,6 @@ for T in "$HOME/.claude/skills" "$HOME/.agents/skills"; do
         ln -s "$src" "$link"
         echo "  relinked (was -> $old): $name"
       fi
-    elif [ -d "$link" ] && [ "$name" = "sigma-designs" ] && is_old_family_copy "$link"; then
-      mkdir -p "$BACKUP_ROOT"
-      dest="$BACKUP_ROOT/$name.pre-family-$STAMP"
-      mv "$link" "$dest"
-      ln -s "$src" "$link"
-      echo "  upgraded: moved old copy $link -> $dest"
-      echo "  linked: $name"
     elif [ -e "$link" ]; then
       echo "  skip (not ours): $link" >&2
       SKIPPED+=("$link")

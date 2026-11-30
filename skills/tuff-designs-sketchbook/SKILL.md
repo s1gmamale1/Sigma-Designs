@@ -1,6 +1,6 @@
 ---
-name: sigma-designs-sketchbook
-description: Use when designing, building, extending or reviewing a page in the Sketchbook style — a light graph-paper canvas where the hand-made idea turns into the precise product — 40px grid lines on cool paper, huge tightly tracked Schibsted Grotesk headlines with one line drawn as an outline that inks in, handwritten Kalam kickers in violet tilted −1.5° over a yellow marker stroke, a sketch-to-reality drag slider (hand-drawn wireframe vs finished render), one violet action on navy ink, honest copy with no invented clients or stats, and a static self-hosted build. Fits software studios, agencies, freelancers, build-with-us and services pages, portfolios and "from idea to product" stories. Also any page that must match the Sparkle Express (sparkleexpressllc.com) studio site, or when a studio page drifts generic or its copy is about to invent clients, case studies or stats. Part of the sigma-designs family.
+name: tuff-designs-sketchbook
+description: Use when designing, building, extending or reviewing a page in the Sketchbook style — a light graph-paper canvas where the hand-made idea turns into the precise product — 40px grid lines on cool paper, huge tightly tracked Schibsted Grotesk headlines with one line drawn as an outline that inks in, handwritten Kalam kickers in violet tilted −1.5° over a yellow marker stroke, a sketch-to-reality drag slider (hand-drawn wireframe vs finished render), one violet action on navy ink, honest copy with no invented clients or stats, and a static self-hosted build. Fits software studios, agencies, freelancers, build-with-us and services pages, portfolios and "from idea to product" stories. Also any page that must match the Sparkle Express (sparkleexpressllc.com) studio site, or when a studio page drifts generic or its copy is about to invent clients, case studies or stats. Part of the tuff-designs family.
 ---
 
 # Sketchbook
@@ -93,7 +93,7 @@ turns highlight yellow.
 ## What's in this skill
 
 ```
-sigma-designs-sketchbook/
+tuff-designs-sketchbook/
 ├── SKILL.md                       ← you are here: the style, tokens, signature CSS, mistakes
 ├── assets/
 │   ├── tokens.css                 ← :root tokens, graph-paper grid, outline headline, kicker + marker, sparks

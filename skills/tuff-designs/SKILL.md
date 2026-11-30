@@ -1,9 +1,9 @@
 ---
-name: sigma-designs
-description: Use when the user says "Sigma Designs", asks for one of Sigma's design styles without naming which, or needs to pick a visual language for a new page, app screen, landing or showpiece. Routes to the four styles — Glass Console (calm Apple-grade app UI, glass chrome over opaque cards, aurora wallpaper, small bubble orb), Living Glass (dark WebGL showpiece, living gradient orbs and rim lights on velvet, glassy UI sound), Sky & Velvet (pain-first B2B marketing arc: clear-sky hero, dark velvet pains carousel, "Let's fix this" turn, real 3D phones) and Sketchbook (graph-paper studio site: outlined grotesk headlines, handwritten kickers, sketch-to-reality slider). This is the hub of the sigma-designs family.
+name: tuff-designs
+description: Use when the user says "Tuff Designs" (formerly "Sigma Designs"), asks for one of the Tuff Designs styles without naming which, or needs to pick a visual language for a new page, app screen, landing or showpiece. Routes to the four styles — Glass Console (calm Apple-grade app UI, glass chrome over opaque cards, aurora wallpaper, small bubble orb), Living Glass (dark WebGL showpiece, living gradient orbs and rim lights on velvet, glassy UI sound), Sky & Velvet (pain-first B2B marketing arc: clear-sky hero, dark velvet pains carousel, "Let's fix this" turn, real 3D phones) and Sketchbook (graph-paper studio site: outlined grotesk headlines, handwritten kickers, sketch-to-reality slider). This is the hub of the tuff-designs family.
 ---
 
-# Sigma Designs
+# Tuff Designs
 
 Four complete design styles, each distilled from a real build into recipes
 with exact numbers. Pick one, open its `SKILL.md`, and follow it. **Never mix
@@ -13,10 +13,10 @@ two styles on one page.**
 
 | Style | Skill | In one line | Use it for |
 |---|---|---|---|
-| **Glass Console** | `sigma-designs-glass-console` | Calm Apple-grade work tool: glass for chrome, opaque 18px cards for data, an aurora wallpaper, the brand as a 30px breathing orb | Dashboards, admin and internal tools, ops consoles, any logged-in product screen |
-| **Living Glass** | `sigma-designs-living-glass` | A living orb of light on black velvet: wobbling soap bubbles, 3–4 sliding rim lights, the 9-stop warm ramp, motion that arrives and never bounces, glassy synthesized sound | Product reveals, launch/hero pages, AI-feature showcases, interactive scroll stories |
-| **Sky & Velvet** | `sigma-designs-sky-velvet` | Light → dark → light: a clear-sky hero, a velvet "Sound familiar?" pains carousel, the "Let's fix this." turn, then the real product on 3D phones; one red action | B2B landing pages sold to a decision-maker, product-line launches, sales pages |
-| **Sketchbook** | `sigma-designs-sketchbook` | A graph-paper notebook where the scribble becomes the product: outlined grotesk headlines that ink in, tilted handwritten kickers on a yellow marker, a sketch-to-reality slider | Software studios, agencies, services and process pages, portfolios, idea-to-product stories |
+| **Glass Console** | `tuff-designs-glass-console` | Calm Apple-grade work tool: glass for chrome, opaque 18px cards for data, an aurora wallpaper, the brand as a 30px breathing orb | Dashboards, admin and internal tools, ops consoles, any logged-in product screen |
+| **Living Glass** | `tuff-designs-living-glass` | A living orb of light on black velvet: wobbling soap bubbles, 3–4 sliding rim lights, the 9-stop warm ramp, motion that arrives and never bounces, glassy synthesized sound | Product reveals, launch/hero pages, AI-feature showcases, interactive scroll stories |
+| **Sky & Velvet** | `tuff-designs-sky-velvet` | Light → dark → light: a clear-sky hero, a velvet "Sound familiar?" pains carousel, the "Let's fix this." turn, then the real product on 3D phones; one red action | B2B landing pages sold to a decision-maker, product-line launches, sales pages |
+| **Sketchbook** | `tuff-designs-sketchbook` | A graph-paper notebook where the scribble becomes the product: outlined grotesk headlines that ink in, tilted handwritten kickers on a yellow marker, a sketch-to-reality slider | Software studios, agencies, services and process pages, portfolios, idea-to-product stories |
 
 ### At a glance
 
@@ -47,7 +47,7 @@ alone route nowhere; route on what the page *is for*.
 ## Every style has the same tree
 
 ```
-sigma-designs-<style>/
+tuff-designs-<style>/
 ├── SKILL.md        ← the style in one line, mood/surface/type/signature, use-for / not-for,
 │                     core rules, quick numbers, common mistakes, reference build
 ├── assets/

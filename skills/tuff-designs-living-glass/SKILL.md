@@ -1,6 +1,6 @@
 ---
-name: sigma-designs-living-glass
-description: Use when building or styling anything in the Living Glass style — a dark, luminous WebGL showpiece where colour exists only as light spilled on black velvet — living gradient orbs and soap bubbles with organic wobble, 3–4 independent sliding RGB rim lights, the 9-stop warm palette (amber → coral → rose → violet → azure), aurora or full-gradient atmospheres, emphasized-decelerate motion, cinematic scroll- or click-driven story beats, glassy synthesized UI sound, in-bubble text and gradient-edge cursors. Fits product reveals, launch pages, AI-feature showcases, interactive stories and hero moments. Also when the user asks for the Apple Intelligence / Image Playground look, "like the bubble you made", or when a WebGL story transition teleports, snaps, or dies after a navigation change. Part of the sigma-designs family.
+name: tuff-designs-living-glass
+description: Use when building or styling anything in the Living Glass style — a dark, luminous WebGL showpiece where colour exists only as light spilled on black velvet — living gradient orbs and soap bubbles with organic wobble, 3–4 independent sliding RGB rim lights, the 9-stop warm palette (amber → coral → rose → violet → azure), aurora or full-gradient atmospheres, emphasized-decelerate motion, cinematic scroll- or click-driven story beats, glassy synthesized UI sound, in-bubble text and gradient-edge cursors. Fits product reveals, launch pages, AI-feature showcases, interactive stories and hero moments. Also when the user asks for the Apple Intelligence / Image Playground look, "like the bubble you made", or when a WebGL story transition teleports, snaps, or dies after a navigation change. Part of the tuff-designs family.
 ---
 
 # Living Glass
@@ -18,7 +18,7 @@ than paint, and motion always arrives and never bounces.
 | **Use it for** | Product reveals, launch/hero pages, AI-feature showcases, interactive scroll stories, splash and onboarding moments |
 | **Not for** | Working app screens with real data (→ Glass Console), conversion marketing pages (→ Sky & Velvet or Sketchbook), anything that must be calm, dense or fast to scan |
 
-> Not for working app screens. A Sigma product UI that must match the Sigma Dashboard (glass pill topbar, small CSS bubble orb, opaque data cards) uses **sigma-designs-glass-console**, even when the owner says "bubble".
+> Not for working app screens. A Sigma product UI that must match the Sigma Dashboard (glass pill topbar, small CSS bubble orb, opaque data cards) uses **tuff-designs-glass-console**, even when the owner says "bubble".
 
 ## Core principle
 
@@ -37,7 +37,7 @@ This applies at every scale: hero orb, micro-bubbles, even the cursor.
 ## What's in this skill
 
 ```
-sigma-designs-living-glass/
+tuff-designs-living-glass/
 ├── SKILL.md                    ← you are here: the style, quick numbers, mistakes
 ├── assets/
 │   └── tokens.css              ← palette ramp, velvet, easings, glass chrome, dither note

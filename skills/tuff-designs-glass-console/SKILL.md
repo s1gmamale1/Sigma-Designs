@@ -1,6 +1,6 @@
 ---
-name: sigma-designs-glass-console
-description: Use when designing, mocking up, building or re-skinning a working product screen in the Glass Console style — calm Apple-grade app UI where glass is reserved for chrome (a floating pill topbar, sheets, the login panel) and every piece of data sits on opaque 18px cards over a slow blurred aurora wallpaper, with segmented capsule nav, semantic status pills, 17px system type and one small iridescent bubble orb as the brand mark. Fits dashboards, admin panels, internal tools, ops consoles and project platforms. Also when the owner says "match the dashboard", "same style as the Sigma Dashboard" or "the bubble design matches this one" about an app screen with real data. Part of the sigma-designs family.
+name: tuff-designs-glass-console
+description: Use when designing, mocking up, building or re-skinning a working product screen in the Glass Console style — calm Apple-grade app UI where glass is reserved for chrome (a floating pill topbar, sheets, the login panel) and every piece of data sits on opaque 18px cards over a slow blurred aurora wallpaper, with segmented capsule nav, semantic status pills, 17px system type and one small iridescent bubble orb as the brand mark. Fits dashboards, admin panels, internal tools, ops consoles and project platforms. Also when the owner says "match the dashboard", "same style as the Sigma Dashboard" or "the bubble design matches this one" about an app screen with real data. Part of the tuff-designs family.
 ---
 
 # Glass Console
@@ -37,7 +37,7 @@ reduced to a 30px breathing bubble, one gradient title and one hero button.
 ## What's in this skill
 
 ```
-sigma-designs-glass-console/
+tuff-designs-glass-console/
 ├── SKILL.md                          ← you are here: the style, rules, mistakes
 ├── assets/
 │   └── tokens.css                    ← drop-in custom properties (light + dark) and the orb/aurora/glass recipes
