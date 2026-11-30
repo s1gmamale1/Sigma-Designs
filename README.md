@@ -95,7 +95,7 @@ style files) and `references/` (the deep dives).
 
 ```
 skills/
-├── tuff-designs/                     # hub: lists every style, routes a brief
+├── tuff-designs/                      # hub: lists every style, routes a brief
 │   └── SKILL.md
 ├── tuff-designs-glass-console/
 │   ├── SKILL.md
@@ -160,7 +160,9 @@ Re-runnable; update later with `git pull && ./install.sh`. Per skill and target:
   `~/.claude/skills-backup/sigma-designs.pre-family-<timestamp>`
   (`~/.agents/skills-backup` for Codex), outside the skills dir because backups
   inside it still load as skills
-- any other real file or folder: left alone with `skip (not ours): <path>`
+- any other real file or folder, including one under a retired name: left alone
+  with `skip (not ours): <path>` (a real folder under a retired name may still
+  load as a stale duplicate; delete it yourself if it is an old copy)
 
 Per-project install instead: copy `skills/<style>` (and `skills/tuff-designs`
 for the hub) into `<project>/.claude/skills/`.
@@ -183,7 +185,8 @@ the old URL) and the styles were first named after the projects they came from.
 | `sigma-designs-glass-console` | `tuff-designs-glass-console` |
 
 Briefs that name the reference builds ("match the Akademiya site", "like
-Sparkle Express", "match the dashboard") and the old name ("Sigma Designs") still route to the right style.
+Sparkle Express", "match the dashboard") and the old name ("Sigma Designs")
+still route to the right style.
 
 ## License
 

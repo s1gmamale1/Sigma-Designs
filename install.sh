@@ -44,6 +44,9 @@ for T in "$HOME/.claude/skills" "$HOME/.agents/skills"; do
       dest="$BACKUP_ROOT/$legacy.pre-family-$STAMP"
       mv "$link" "$dest"
       echo "  backed up old copy: $link -> $dest"
+    elif [ -e "$link" ]; then
+      echo "  skip (not ours, retired name): $link" >&2
+      SKIPPED+=("$link")
     fi
   done
   for d in "$REPO_SKILLS"/*/; do
