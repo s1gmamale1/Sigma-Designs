@@ -1,0 +1,67 @@
+/* Living Glass — CSS mirror of the style's constants.
+   Every value is copied from references/atmosphere.md, motion-language.md and SKILL.md.
+   The orb, rims and background field are shaders (references/orb-recipe.md,
+   references/atmosphere.md); mirror these hexes into your uniforms so CSS and GPU
+   sample the SAME ring (smoothstep between stops, never linear, in every consumer). */
+
+:root {
+  /* The 9-stop warm ramp — the only colours. Sample as a closed ring. */
+  --lg-amber: #ff9a0f;
+  --lg-burnt: #e9922b;
+  --lg-salmon: #ff8578;
+  --lg-coral: #ff646a;
+  --lg-rose: #ef638a;
+  --lg-violet: #bc82f3;
+  --lg-peri: #8186c7;
+  --lg-azure: #67a7ff;
+  --lg-light-peri: #98aeea;
+  --lg-ramp: var(--lg-amber), var(--lg-burnt), var(--lg-salmon), var(--lg-coral),
+             var(--lg-rose), var(--lg-violet), var(--lg-peri), var(--lg-azure), var(--lg-light-peri);
+
+  /* Accent pair (dual presence lights) and the warmth-bias target. */
+  --lg-accent-cool: #67a7ff;
+  --lg-accent-warm: #ff646a;
+  --lg-warmth-target: #ff7a8c;
+
+  /* The floor. Never pure black; always dither gradients ((hash(px)-0.5)/255). */
+  --lg-velvet: #08070d;
+
+  /* Shared ring drift: one turn every 16 s, added to EVERY palette lookup. */
+  --lg-ring-period: 16s;
+
+  /* Glass: incidental chrome over a living backdrop (never over flat colour). */
+  --lg-glass-fill: rgba(18, 18, 22, .62);
+  --lg-glass-border: 1px solid rgba(255, 255, 255, .12);
+  --lg-glass-filter: blur(18px) saturate(160%);
+  /* Primary controls over a living orb: near-opaque, almost no blur. */
+  --lg-control-fill: rgba(20, 20, 27, .9);
+  --lg-control-filter: blur(3px) saturate(125%);
+
+  /* Motion. Arrivals use emphasized-decelerate EXACTLY ONCE (rails return raw linear).
+     No overshoot or bounce curves, ever. */
+  --lg-ease-arrive: cubic-bezier(.05, .7, .1, 1);
+  --lg-ease-exit: cubic-bezier(.3, 0, .8, .15);
+  --lg-ease-standard: cubic-bezier(.2, 0, 0, 1);
+  --lg-dur-transition: 1.6s;  /* transitions / cutscenes */
+  --lg-dur-dwell: 2s;         /* post-landing dwell */
+}
+
+/* Chrome glass. Budget it: DOM backdrop-filters composite at full devicePixelRatio. */
+.lg-glass {
+  background: var(--lg-glass-fill);
+  border: var(--lg-glass-border);
+  backdrop-filter: var(--lg-glass-filter);
+  -webkit-backdrop-filter: var(--lg-glass-filter);
+}
+.lg-control {
+  background: var(--lg-control-fill);
+  backdrop-filter: var(--lg-control-filter);
+  -webkit-backdrop-filter: var(--lg-control-filter);
+}
+
+/* A DOM gradient edge (cursor ring, chip rim) sampled from the ring.
+   Note: a DOM element animating its own stops runs on its own clock and will diverge
+   from the shader ring unless it shares the 16 s drift constant. */
+.lg-ring-edge {
+  background: conic-gradient(from var(--lg-ring-angle, 0deg), var(--lg-ramp), var(--lg-amber));
+}
