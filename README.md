@@ -1,84 +1,183 @@
 # Sigma Designs 🫧
 
-A family of [Claude Code](https://claude.com/claude-code) skills, each encoding
-a complete design language distilled from a real project (living glass: a shipped WebGL experience; the school language: the built, not yet deployed, Akademiya marketing site; the studio language: the live sparkleexpressllc.com build) and tested with
-skill-TDD (baseline agents miss the language; agents with the skill reproduce
-it).
+Four complete design styles, packaged as [Claude Code](https://claude.com/claude-code)
+(and Codex) skills. Each one is distilled from a real build into recipes with
+exact numbers — tokens, type scales, component recipes, motion curves, copy
+rules and a verification procedure — so an agent can reproduce the style on a
+new project instead of guessing at it.
 
-| Skill | Language |
+One hub skill, `sigma-designs`, lists every style and routes a brief to the
+right one.
+
+## The styles
+
+### Glass Console — `sigma-designs-glass-console`
+
+> A calm, Apple-grade work tool. Glass for the chrome, opaque cards for the data.
+
+A floating glass pill topbar with a segmented capsule nav, 18px opaque cards,
+24px status pills with a dot, 17px system type and tabular metrics, all over a
+slow, blurred four-colour aurora wallpaper. The brand shrinks to one 30px
+breathing iridescent orb, one gradient title and one hero button. Light and
+velvet-dark themes, documented WCAG fixes.
+
+**Use it for:** dashboards, admin and back-office screens, internal tools, ops
+consoles, any logged-in product UI.
+**Reference build:** the Sigma Dashboard.
+
+### Living Glass — `sigma-designs-living-glass`
+
+> A living orb of light on black velvet. Everything is alive; nothing is neon.
+
+Wobbling soap-bubble orbs with 3–4 independent sliding rim lights, eruption
+flares and in-bubble text; atmospheres of huge dithered blooms from a 9-stop
+warm ramp (amber → coral → rose → violet → azure); emphasized-decelerate motion
+that arrives and never bounces; scroll or click story rails you cannot rush;
+glassy synthesized UI sound that rides the same envelopes as the light.
+
+**Use it for:** product reveals, launch and hero pages, AI-feature showcases,
+interactive scroll stories, splash and onboarding moments.
+**Reference build:** a shipped Apple-Intelligence-styled WebGL experience.
+
+### Sky & Velvet — `sigma-designs-sky-velvet`
+
+> Clouds part, the lights go down on the buyer's pains, then come back on with the product.
+
+A light → dark → light marketing arc: a photographic clear-sky hero, a velvet
+chapter with red and violet blooms where a timed "Sound familiar?" carousel
+names the buyer's week, the "Let's fix this." turn back to paper, then each
+pain answered by a real capture on a 3D phone or a mouse-tilting panel. Red on
+ink, velvet and paper; Poppins; a glass nav that flips light/dark per section;
+one red action; multilingual, truth-first copy.
+
+**Use it for:** B2B landing pages sold to a single decision-maker, product-line
+launches, sales pages and matching pitch-deck screens.
+**Reference build:** the Akademiya AI school website.
+
+### Sketchbook — `sigma-designs-sketchbook`
+
+> A graph-paper notebook where the scribble becomes the product.
+
+Cool paper with a 40px grid, huge tightly tracked Schibsted Grotesk headlines
+with one outlined line that inks in, handwritten Kalam kickers tilted −1.5° on
+a yellow marker stroke, a sketch-to-reality drag slider (hand-drawn wireframe
+vs finished render), an outlined-word marquee with yellow sparks, one violet
+action on navy ink. Static, self-hosted, honest — no invented clients or stats.
+
+**Use it for:** software studios, agencies and freelancers, services and
+"build with us" pages, process pages, portfolios, idea-to-product stories.
+**Reference build:** the Sparkle Express studio site.
+
+## Pick a style
+
+| If you're building… | Use |
 |---|---|
-| `sigma-designs` | The hub: routes to the right language |
-| `sigma-designs-living-glass` | Apple Intelligence / Image Playground living glass (below) |
-| `akademiya-ai-school-design` | The Akademiya AI school website: clear-sky hero, dark "Sound familiar?" pains, the "Let's fix this" turn, real 3D phones and tilting screenshots, the glass nav, pain-first and truth-first school copy in uz/ru/en |
-| `sparkle-express-design` | The Sparkle Express studio site (live at sparkleexpressllc.com): graph-paper canvas, heavy grotesk headlines with an outlined word, Kalam handwritten kickers with a yellow marker, the sketch-to-reality drag slider, one violet action on navy, honest studio copy |
+| A screen inside a working app, with real data | **Glass Console** |
+| A cinematic, full-dark showpiece or hero moment | **Living Glass** |
+| A product page that sells by naming the buyer's pains | **Sky & Velvet** |
+| A studio, agency or services site | **Sketchbook** |
 
-## Living glass
+|  | Glass Console | Living Glass | Sky & Velvet | Sketchbook |
+|---|---|---|---|---|
+| Canvas | Light `#f2f2f7` / velvet `#08070d` + aurora | Velvet `#08070d` + blooms | Sky, paper `#fbfcff`, velvet `#140d17` | Paper `#f3f4f8` + grid |
+| Accent | Blue `#007aff` + semantic | 9-stop warm ramp | Red `#ec031d` | Violet `#5a3ee6` + yellow marker |
+| Type | System, 17px body | Light-first, in-shader text | Poppins | Schibsted Grotesk + Kalam |
+| Medium | CSS / React | WebGL + WebAudio | React + three.js | Static HTML |
 
-**What it teaches an agent to build:**
+Never mix two styles on one page. When a brief is ambiguous, the hub asks one
+question rather than guessing.
 
-- 🫧 **Living orbs & soap bubbles** — organic wobbling silhouettes (never
-  perfect circles), four independent sliding/pulsing rim lights (never one
-  traveling highlight), glassy near-black interiors, sun-eruption flares
-- 🌌 **Atmospheres** — the 9-stop warm palette, blooms-on-velvet and
-  full-gradient modes, liquid-glass rules, mandatory dither
-- 🎬 **Motion & choreography** — emphasized-decelerate everything (overshoot
-  banned), applied exactly once; time-rails vs scroll-rails on shared refs,
-  asymmetric flare envelopes, entrance grammar ("born inside the world"), the
-  ScrollTrigger pin trap
-- 🚂 **Navigation rails** — who owns the story position, quantizing scroll into
-  beats you cannot rush, bridging every channel across a phase handoff,
-  jank-clamped animation clocks, and reviving the effects that die the day you
-  switch from scrolling to clicking
-- 🔊 **Synthesized UI sound** — glassy WebAudio voice recipes, continuous
-  envelope-driven feeds (sound rides the same curves as the light), the mix law
-- ✅ **Verification craft** — video capture over screenshots, live debug HUDs,
-  RMS tables, cue-log probes, and a gotcha table where every entry cost a real
-  debugging session
+## Repo layout
 
-## Install (Claude Code and Codex)
+Every style has the same shape: `SKILL.md` (the style, rules, quick numbers,
+common mistakes, reference build), `assets/` (drop-in `tokens.css` and any
+style files) and `references/` (the deep dives).
+
+```
+skills/
+├── sigma-designs/                     # hub: lists every style, routes a brief
+│   └── SKILL.md
+├── sigma-designs-glass-console/
+│   ├── SKILL.md
+│   ├── assets/
+│   │   └── tokens.css                 # light + dark tokens, glass, card, pill, aurora, orb
+│   └── references/
+│       ├── tokens-and-components.md   # every token and component, mobile, a11y fixes, canvas mapping
+│       └── verification.md            # side-by-side proof procedure
+├── sigma-designs-living-glass/
+│   ├── SKILL.md
+│   ├── assets/
+│   │   └── tokens.css                 # 9-stop ramp, velvet, easings, glass chrome
+│   └── references/
+│       ├── orb-recipe.md              # wobble GLSL, 4 rim lights, shimmer, flares, cursor
+│       ├── atmosphere.md              # palette, background field, glass, in-bubble text
+│       ├── motion-language.md         # easings, rails, shared refs, envelopes, perf tiers
+│       ├── navigation-rails.md        # playhead ownership, quantized scroll, phase handoffs
+│       ├── sfx-palette.md             # synthesized glassy voices, envelope feeds, mix law
+│       └── verification.md            # video capture, debug HUD, RMS tables, gotchas
+├── sigma-designs-sky-velvet/
+│   ├── SKILL.md
+│   ├── assets/
+│   │   └── tokens.css                 # colours, blooms, turn gradient, buttons, glass nav
+│   └── references/
+│       ├── tokens-and-type.md         # colours, fonts, type scale, spacing, glass, contrast
+│       ├── page-anatomy.md            # every section and page, nav, footer
+│       ├── motion-system.md           # Lenis, reveals, sky, carousel, nav motion
+│       ├── product-visuals.md         # panels, phones, tilt, three.js phone, pain plates
+│       ├── copy-and-truth.md          # voice, never-claim lists, languages
+│       └── verification.md            # gate, browser matrix, pixel parity
+└── sigma-designs-sketchbook/
+    ├── SKILL.md
+    ├── assets/
+    │   ├── tokens.css                 # tokens, fonts, grid, outline headline, kicker, buttons, spark
+    │   └── marker-underline.svg       # the yellow hand-drawn marker stroke
+    └── references/
+        ├── visual-system.md           # tokens, grid, type, outline headlines, cards, marquee
+        ├── pages-and-copy.md          # site map, section order, voice, truth rules
+        ├── motion-and-interactions.md # reveals, ink-fill, marquee, slider, tabs, brief builder
+        └── build-and-verify.md        # generator, preview, deploy, checklist
+```
+
+Photographs, product captures and font files are not in this repo; each
+style's `SKILL.md` names where its reference build keeps them.
+
+## Install
 
 ```bash
 git clone https://github.com/s1gmamale1/Sigma-Designs.git
 cd Sigma-Designs && ./install.sh   # symlinks every skill into ~/.claude/skills and ~/.agents/skills
 ```
 
-Re-runnable; update later with `git pull`. Per skill and target it does this:
+Re-runnable; update later with `git pull && ./install.sh`. Per skill and target:
 
 - symlink already pointing at this repo: left as is (`ok (linked)`)
 - symlink pointing elsewhere or dangling: replaced (`relinked (was -> <old>)`)
-- an old copied `sigma-designs` folder (pre-family: `name: sigma-designs` plus `orb-recipe.md`): moved to `~/.claude/skills-backup/sigma-designs.pre-family-<timestamp>` (`~/.agents/skills-backup` for Codex), outside the skills dir because backups inside it still load as skills, then linked
+- a symlink under a pre-rename name (`sigma-designs-dashboard`,
+  `akademiya-ai-school-design`, `sparkle-express-design`) that points at this
+  repo or dangles into a `skills/` folder: removed (`removed renamed`)
+- an old copied `sigma-designs` folder (pre-family: `name: sigma-designs` plus
+  `orb-recipe.md`): moved to `~/.claude/skills-backup/sigma-designs.pre-family-<timestamp>`
+  (`~/.agents/skills-backup` for Codex), outside the skills dir because backups
+  inside it still load as skills, then linked
 - any other real file or folder: left alone with `skip (not ours): <path>`
 
-Per-project install instead: copy `skills/<name>` (and `skills/sigma-designs`
-if you want the hub) into `<project>/.claude/skills/`.
+Per-project install instead: copy `skills/<style>` (and `skills/sigma-designs`
+for the hub) into `<project>/.claude/skills/`.
 
-Then ask for the look ("Sigma Designs style hero", "a
-page that matches the Akademiya school site") and the right skill loads.
+Then ask for the look — "a Glass Console admin screen", "a Sky & Velvet
+landing for our new product", "Sigma Designs hero" — and the right skill loads.
 
-## Files
+### Renamed in 2026-12
 
-| File | Contents |
+| Old skill name | New skill name |
 |---|---|
-| `skills/sigma-designs/SKILL.md` | Family hub and routing |
-| `skills/sigma-designs-living-glass/SKILL.md` | Core principles, quick-reference numbers, common mistakes |
-| `skills/sigma-designs-living-glass/orb-recipe.md` | The complete living bubble: wobble GLSL, the four-rim-light tables, shimmer, flares, orbiting sets, the cursor |
-| `skills/sigma-designs-living-glass/atmosphere.md` | Palette, background modes, glass rules, in-bubble text treatment |
-| `skills/sigma-designs-living-glass/motion-language.md` | Easings, rails, shared-refs architecture, envelopes, performance and quality-tier discipline |
-| `skills/sigma-designs-living-glass/navigation-rails.md` | Playhead ownership, input quantization, phase handoffs, clamped clocks, held-playhead revival |
-| `skills/sigma-designs-living-glass/sfx-palette.md` | Synthesized voice recipes + envelope feeds + mix law |
-| `skills/sigma-designs-living-glass/verification.md` | Objective proof methods, process rules, and the hard-won gotcha table |
-| `skills/akademiya-ai-school-design/SKILL.md` | Principles, the page arc, quick reference, common mistakes |
-| `skills/akademiya-ai-school-design/tokens-and-type.md` | Colour tokens, fonts, type scale, glass, buttons |
-| `skills/akademiya-ai-school-design/page-anatomy.md` | Every section and page, the nav and the footer |
-| `skills/akademiya-ai-school-design/motion-system.md` | Lenis, reveals, sky, carousel, red button, nav motion, gotchas |
-| `skills/akademiya-ai-school-design/product-visuals.md` | Panels, phones, tilt, the three.js phone, overlays |
-| `skills/akademiya-ai-school-design/copy-and-truth.md` | Voice, signature lines, owner decisions, never-claim lists, names, languages |
-| `skills/akademiya-ai-school-design/verification.md` | The gate, the browser matrix, pixel parity, the review loop |
-| `skills/sparkle-express-design/SKILL.md` | Principles, tokens at a glance, common mistakes |
-| `skills/sparkle-express-design/visual-system.md` | Tokens, the grid, fonts, type scale, outline headlines, kickers, buttons, cards, marquee, layout |
-| `skills/sparkle-express-design/pages-and-copy.md` | Site map, section order, content model, voice, truth rules, the brief |
-| `skills/sparkle-express-design/motion-and-interactions.md` | View transitions, reveals, ink-fill, scroll-read, marquee, tucking header; the slider, tabs, process rail, brief builder |
-| `skills/sparkle-express-design/build-and-verify.md` | The Python generator, preview, deploy, the verification checklist |
+| `sigma-designs-dashboard` | `sigma-designs-glass-console` |
+| `akademiya-ai-school-design` | `sigma-designs-sky-velvet` |
+| `sparkle-express-design` | `sigma-designs-sketchbook` |
+| `sigma-designs-living-glass` | unchanged |
+
+Briefs that name the reference builds ("match the Akademiya site", "like
+Sparkle Express", "match the dashboard") still route to the right style.
 
 ## License
 

@@ -1,0 +1,78 @@
+/* Sketchbook — drop-in tokens and signature recipes.
+   Every value is copied from references/visual-system.md and SKILL.md (read from the
+   reference build's dist/site.css and dist/motion.css). The source CSS wins if it differs.
+   Fonts are self-hosted woff2 (never Google Fonts / CDNs); point the URLs at your copies. */
+
+@font-face { font-family: "Schibsted Grotesk"; src: url("/assets/fonts/schibsted-grotesk.woff2") format("woff2"); font-weight: 400 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Schibsted Grotesk"; src: url("/assets/fonts/schibsted-grotesk-italic.woff2") format("woff2"); font-weight: 400 900; font-style: italic; font-display: swap; }
+@font-face { font-family: Kalam; src: url("/assets/fonts/kalam-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Kalam; src: url("/assets/fonts/kalam-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  --paper: #f3f4f8;       /* page bg, outline-text fill */
+  --white: #fff;          /* cards, soft sections, inputs */
+  --ink: #17142b;         /* text, outline stroke, dark nav button */
+  --ink-2: #4a4760;       /* secondary text */
+  --pencil: #767a90;      /* captions, notes, sketch strokes */
+  --line: #dcdfea;        /* borders, grid lines */
+  --violet: #5a3ee6;      /* THE action colour: buttons, links, kickers, focus */
+  --violet-deep: #4026c4; /* primary hover */
+  --lilac: #e7e2ff;       /* soft violet tint */
+  --highlight: #ffd43b;   /* marker yellow: underline, sparks, ::selection, dark-section accents. Never a fill or a button */
+  --night: #1b1640;       /* dark sections, footer, dark cards */
+  --sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --hand: Kalam, "Comic Sans MS", cursive;
+  --container: 1240px;
+  --r-media: 28px;
+  --r-card: 18px;
+  --r-control: 12px;
+  --grid: linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 40px 40px,
+          linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 40px 40px;
+  --star: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+
+body { background: var(--paper); color: var(--ink); font: 18px/1.6 var(--sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+@media (max-width: 640px) { body { font-size: 17px; } }
+::selection { background: var(--highlight); }
+
+h1, h2, h3 { line-height: 1.05; letter-spacing: -.035em; font-weight: 800; text-wrap: balance; }
+.display-title { font-size: clamp(48px, 7.4vw, 112px); line-height: .98; letter-spacing: -.045em; }
+.section-title { font-size: clamp(36px, 4.6vw, 64px); line-height: 1.02; letter-spacing: -.04em; }
+
+/* Graph-paper canvas (hero and sketch areas only; plain paper elsewhere). */
+.graph-paper { background: var(--grid); background-color: var(--paper); }
+
+/* The outlined line: still an idea. Paper fill under an ink stroke; it inks in on reveal. */
+.display-title .muted, .hero-idea { color: var(--paper); -webkit-text-stroke: 4px var(--ink); paint-order: stroke fill; }
+.hero-idea { -webkit-text-stroke-width: clamp(3px, .44vw, 6px); }
+
+/* Handwritten kicker, tilted, with the yellow marker underline. */
+.eyebrow {
+  display: inline-block; margin-bottom: 14px;
+  font: 21px/1.3 var(--hand); color: var(--violet);
+  transform: rotate(-1.5deg); transform-origin: left bottom;
+  padding-bottom: 9px;
+  background: url("marker-underline.svg") no-repeat 0 100% / 100% 9px;
+}
+.on-dark .eyebrow { color: var(--highlight); }
+
+/* Buttons: one violet action. */
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 50px; padding: 12px 22px; border-radius: var(--r-control);
+  border: 1.5px solid transparent; font: 650 16px/1.3 var(--sans);
+  transition: transform .2s, background-color .2s, border-color .2s;
+}
+.button:hover { transform: translateY(-2px); }
+.button:active { transform: none; }
+.button.primary { background: var(--violet); color: #fff; }
+.button.primary:hover { background: var(--violet-deep); }
+.button.secondary { background: var(--white); border-color: var(--line); color: var(--ink); }
+.button.secondary:hover { border-color: var(--ink); }
+
+/* Card. */
+.path-card { padding: clamp(28px, 4vw, 48px); border-radius: var(--r-card); background: var(--white); border: 1px solid var(--line); }
+.path-card:hover { border-color: var(--violet); transform: translateY(-3px); }
+
+/* Yellow four-point spark (marquee separators, bullets, press bursts). */
+.spark { width: clamp(20px, 2.4vw, 34px); aspect-ratio: 1; background: var(--highlight); clip-path: var(--star); }

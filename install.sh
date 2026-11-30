@@ -12,6 +12,10 @@ REPO_SKILLS="$(cd "$SCRIPT_DIR/skills" && pwd)"
 STAMP="$(date +%Y%m%d-%H%M%S)"
 SKIPPED=()
 
+# Skill names this repo used before the styles were renamed (2026-12). Old symlinks with
+# these names are removed when they point at this repo or dangle into a skills/ folder.
+LEGACY_NAMES=(sigma-designs-dashboard akademiya-ai-school-design sparkle-express-design)
+
 # True for the pre-family skill: name: sigma-designs frontmatter + orb-recipe.md beside it.
 is_old_family_copy() {
   [ -f "$1/SKILL.md" ] && [ -f "$1/orb-recipe.md" ] && grep -qE '^name:[[:space:]]*sigma-designs[[:space:]]*$' "$1/SKILL.md"
@@ -22,6 +26,15 @@ for T in "$HOME/.claude/skills" "$HOME/.agents/skills"; do
   mkdir -p "$T"
   echo
   echo "Target: $T"
+  for legacy in "${LEGACY_NAMES[@]}"; do
+    link="$T/$legacy"
+    [ -L "$link" ] || continue
+    old="$(readlink "$link")"
+    if [ "$old" = "$REPO_SKILLS/$legacy" ] || { [ ! -e "$link" ] && [[ "$old" == */skills/"$legacy" ]]; }; then
+      rm "$link"
+      echo "  removed renamed (was -> $old): $legacy"
+    fi
+  done
   for d in "$REPO_SKILLS"/*/; do
     name="$(basename "$d")"
     src="${d%/}"

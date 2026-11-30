@@ -1,0 +1,185 @@
+/* Glass Console — drop-in tokens and signature recipes.
+   Every value is copied from references/tokens-and-components.md (read from the
+   Sigma Dashboard source 2026-11-16). The source CSS wins if it differs.
+   Accessibility text substitutions (§4) are NOT applied here; apply them per app. */
+
+:root {
+  /* Labels */
+  --label: #000;
+  --label-secondary: rgba(60, 60, 67, .6);
+  --label-tertiary: rgba(60, 60, 67, .3);
+  --label-quaternary: rgba(60, 60, 67, .18);
+
+  /* Surfaces */
+  --bg: #f2f2f7;
+  --surface: #fff;
+  --surface-2: #f2f2f7;
+  --fill: rgba(120, 120, 128, .2);
+  --fill-2: rgba(120, 120, 128, .12);
+  --separator: rgba(60, 60, 67, .29);
+
+  /* Accent + semantic */
+  --accent: #007aff;
+  --on-accent: #fff;
+  --success: #248a3d;
+  --warning: #b25000;
+  --danger: #d70015;
+  --teal: #2a9d8f;
+
+  /* Material */
+  --glass-fill: rgba(255, 255, 255, .92);
+  --glass-highlight: rgba(255, 255, 255, .6);
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, .04), 0 4px 16px rgba(0, 0, 0, .06);
+  --shadow-float: 0 8px 32px rgba(0, 0, 0, .12);
+
+  /* Sigma palette (brand accents only: orb, aurora, one gradient title, one hero button) */
+  --sigma-amber: #ff9a0f;
+  --sigma-coral: #ff646a;
+  --sigma-rose: #ef638a;
+  --sigma-violet: #bc82f3;
+  --sigma-azure: #67a7ff;
+  --sigma-velvet: #08070d;
+  --grad-sigma: linear-gradient(115deg, var(--sigma-amber), var(--sigma-coral) 34%, var(--sigma-violet) 67%, var(--sigma-azure));
+  --grad-cool: linear-gradient(120deg, var(--sigma-azure), var(--sigma-violet));
+  --grad-warm: linear-gradient(120deg, var(--sigma-amber), var(--sigma-coral));
+
+  /* Type */
+  --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --fs-large-title: 34px; /* 700, -0.016em */
+  --fs-title: 22px;       /* 600, -0.01em */
+  --fs-metric: 28px;      /* 600, tabular-nums */
+  --fs-body: 17px;        /* line-height 1.4 */
+  --fs-callout: 16px;
+  --fs-subhead: 15px;
+  --fs-footnote: 13px;    /* +0.025em */
+  --fs-caption: 12px;     /* +0.05em, uppercase 600 for .eyebrow and th */
+
+  /* Space (8pt) */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 24px; --sp-6: 32px; --sp-7: 48px;
+
+  /* Layout */
+  --app-max-w: 1320px;
+  --app-gutter: 32px;
+
+  /* Radius */
+  --r-card: 18px;
+  --r-control: 12px;
+  --r-tile: 20px;
+  --r-pill: 999px;
+  --r-check: 5px;
+
+  /* Motion. The source springs are CSS linear() curves (280 ms snappy, 400 ms smooth);
+     copy their exact linear() from the source tokens.css. These eases are the fallbacks. */
+  --ease-out: cubic-bezier(.2, .6, .2, 1);
+  --ease-emph: cubic-bezier(.05, .7, .1, 1);
+  --dur-snappy: 280ms;
+  --dur-smooth: 400ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --label: #fff;
+    --label-secondary: rgba(235, 235, 245, .6);
+    --label-tertiary: rgba(235, 235, 245, .3);
+    --label-quaternary: rgba(235, 235, 245, .18);
+    --bg: #08070d; /* velvet, never pure black */
+    --surface: #1a1820;
+    --surface-2: #262430;
+    --fill: rgba(120, 120, 128, .36);
+    --fill-2: rgba(118, 118, 128, .24);
+    --separator: rgba(84, 84, 88, .6);
+    --accent: #0a84ff;
+    --success: #30d158;
+    --warning: #ff9f0a;
+    --danger: #ff453a;
+    --teal: #4fb3a6;
+    --glass-fill: rgba(28, 28, 30, .92);
+    --glass-highlight: rgba(255, 255, 255, .1);
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 16px rgba(0, 0, 0, .4);
+    --shadow-float: 0 8px 32px rgba(0, 0, 0, .55);
+  }
+}
+
+/* ---- Signature recipes ------------------------------------------------- */
+
+/* Glass: chrome only (topbar, sheets, login panel). Never on cards or tables. */
+.glass {
+  background: var(--glass-fill);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--shadow-float);
+}
+
+/* Opaque content card. */
+.card {
+  background: var(--surface);
+  border-radius: var(--r-card);
+  padding: 16px;
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--shadow-1);
+}
+
+/* Aurora wallpaper behind the whole app. */
+.app-shell { position: relative; }
+.app-shell::before {
+  content: ""; position: fixed; inset: -20%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(closest-side at 22% 26%, color-mix(in srgb, var(--sigma-azure) 45%, transparent), transparent),
+    radial-gradient(closest-side at 80% 22%, color-mix(in srgb, var(--sigma-violet) 40%, transparent), transparent),
+    radial-gradient(closest-side at 76% 82%, color-mix(in srgb, var(--sigma-coral) 38%, transparent), transparent),
+    radial-gradient(closest-side at 18% 80%, color-mix(in srgb, var(--sigma-amber) 30%, transparent), transparent);
+  filter: blur(34px) saturate(125%);
+  animation: app-aurora 64s ease-in-out infinite alternate;
+}
+@media (prefers-color-scheme: dark) { .app-shell::before { filter: blur(40px) saturate(150%); } }
+@keyframes app-aurora { to { transform: translate3d(2%, -2%, 0) scale(1.04); } } /* drift path: approximation; copy source keyframes */
+
+/* Status pill. */
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 24px; padding: 0 10px; border-radius: var(--r-pill);
+  font: 600 13px/1 var(--font);
+  color: var(--label-secondary); background: var(--fill-2);
+}
+.pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.pill--success { color: var(--success); background: color-mix(in srgb, var(--success) 14%, transparent); }
+.pill--warning { color: var(--warning); background: color-mix(in srgb, var(--warning) 16%, transparent); }
+.pill--danger  { color: var(--danger);  background: color-mix(in srgb, var(--danger) 14%, transparent); }
+.pill--unknown { background: transparent; box-shadow: inset 0 0 0 1px var(--separator); }
+
+/* The Sigma orb: 30px topbar, 72px login.
+   Sphere, glow, blur, blend, spin and breathe values are source-exact; the blob
+   positions and stop percentages are approximations — copy decor.css for parity. */
+.sigma-orb {
+  --orb: 30px;
+  position: relative; width: var(--orb); height: var(--orb); border-radius: 50%; overflow: hidden;
+  background: radial-gradient(125% 125% at 38% 30%, #2a2140, #120f1f 62%, #0a0814);
+  box-shadow: 0 2px 10px rgba(120, 90, 210, .38), 0 0 13px rgba(103, 167, 255, .26);
+  animation: orb-breathe 5.4s ease-in-out infinite;
+}
+.sigma-orb::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; mix-blend-mode: screen;
+  background:
+    radial-gradient(circle at 30% 70%, var(--sigma-coral), transparent 45%),
+    radial-gradient(circle at 72% 30%, var(--sigma-azure), transparent 45%),
+    radial-gradient(circle at 70% 75%, var(--sigma-violet), transparent 45%),
+    radial-gradient(circle at 28% 28%, var(--sigma-amber), transparent 45%),
+    conic-gradient(var(--sigma-amber), var(--sigma-coral), var(--sigma-rose), var(--sigma-violet), var(--sigma-azure), var(--sigma-amber));
+  filter: blur(2px) saturate(140%);
+  animation: orb-spin 15s linear infinite;
+}
+.sigma-orb::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  background:
+    radial-gradient(circle at 33% 24%, rgba(255, 255, 255, .85), transparent 18%),
+    radial-gradient(circle, transparent 82%, rgba(255, 255, 255, .5) 100%);
+}
+@keyframes orb-breathe { 50% { transform: scale(1.045); } }
+@keyframes orb-spin { to { transform: rotate(1turn); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sigma-orb, .sigma-orb::before, .app-shell::before { animation: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
