@@ -119,7 +119,8 @@
   box-shadow: inset 0 1px 0 var(--glass-highlight), var(--shadow-1);
 }
 
-/* Aurora wallpaper behind the whole app. */
+/* Aurora wallpaper behind the whole app. Bloom colours, alphas, positions, inset, blur and
+   period are source-exact; z-index -1 and closest-side sizing are assumed. */
 .app-shell { position: relative; }
 .app-shell::before {
   content: ""; position: fixed; inset: -20%; z-index: -1; pointer-events: none;
@@ -134,7 +135,7 @@
 @media (prefers-color-scheme: dark) { .app-shell::before { filter: blur(40px) saturate(150%); } }
 @keyframes app-aurora { to { transform: translate3d(2%, -2%, 0) scale(1.04); } } /* drift path: approximation; copy source keyframes */
 
-/* Status pill. */
+/* Status pill. Geometry, weight, dot and tints are source-exact; line-height 1 is assumed. */
 .pill {
   display: inline-flex; align-items: center; gap: 6px;
   height: 24px; padding: 0 10px; border-radius: var(--r-pill);
@@ -148,8 +149,9 @@
 .pill--unknown { background: transparent; box-shadow: inset 0 0 0 1px var(--separator); }
 
 /* The Sigma orb: 30px topbar, 72px login.
-   Sphere, glow, blur, blend, spin and breathe values are source-exact; the blob
-   positions and stop percentages are approximations — copy decor.css for parity. */
+   Source-exact: sphere gradient, glow, blur, blend, spin, breathe, highlight centre
+   (33/24) and rim band (82–100%). Approximations: the blob positions and stops, and the
+   ::after highlight/rim alphas (.85 / .5) and highlight radius (18%) — copy decor.css for parity. */
 .sigma-orb {
   --orb: 30px;
   position: relative; width: var(--orb); height: var(--orb); border-radius: 50%; overflow: hidden;
