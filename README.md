@@ -1,4 +1,4 @@
-# Sigma Designs 🫧
+# Tuff Designs 🫧
 
 Four complete design styles, packaged as [Claude Code](https://claude.com/claude-code)
 (and Codex) skills. Each one is distilled from a real build into recipes with
@@ -6,12 +6,12 @@ exact numbers — tokens, type scales, component recipes, motion curves, copy
 rules and a verification procedure — so an agent can reproduce the style on a
 new project instead of guessing at it.
 
-One hub skill, `sigma-designs`, lists every style and routes a brief to the
+One hub skill, `tuff-designs`, lists every style and routes a brief to the
 right one.
 
 ## The styles
 
-### Glass Console — `sigma-designs-glass-console`
+### Glass Console — `tuff-designs-glass-console`
 
 > A calm, Apple-grade work tool. Glass for the chrome, opaque cards for the data.
 
@@ -25,7 +25,7 @@ velvet-dark themes, documented WCAG fixes.
 consoles, any logged-in product UI.
 **Reference build:** the Sigma Dashboard.
 
-### Living Glass — `sigma-designs-living-glass`
+### Living Glass — `tuff-designs-living-glass`
 
 > A living orb of light on black velvet. Everything is alive; nothing is neon.
 
@@ -39,7 +39,7 @@ glassy synthesized UI sound that rides the same envelopes as the light.
 interactive scroll stories, splash and onboarding moments.
 **Reference build:** a shipped Apple-Intelligence-styled WebGL experience.
 
-### Sky & Velvet — `sigma-designs-sky-velvet`
+### Sky & Velvet — `tuff-designs-sky-velvet`
 
 > Clouds part, the lights go down on the buyer's pains, then come back on with the product.
 
@@ -54,7 +54,7 @@ one red action; multilingual, truth-first copy.
 launches, sales pages and matching pitch-deck screens.
 **Reference build:** the Akademiya AI school website.
 
-### Sketchbook — `sigma-designs-sketchbook`
+### Sketchbook — `tuff-designs-sketchbook`
 
 > A graph-paper notebook where the scribble becomes the product.
 
@@ -95,16 +95,16 @@ style files) and `references/` (the deep dives).
 
 ```
 skills/
-├── sigma-designs/                     # hub: lists every style, routes a brief
+├── tuff-designs/                     # hub: lists every style, routes a brief
 │   └── SKILL.md
-├── sigma-designs-glass-console/
+├── tuff-designs-glass-console/
 │   ├── SKILL.md
 │   ├── assets/
 │   │   └── tokens.css                 # light + dark tokens, glass, card, pill, aurora, orb
 │   └── references/
 │       ├── tokens-and-components.md   # every token and component, mobile, a11y fixes, canvas mapping
 │       └── verification.md            # side-by-side proof procedure
-├── sigma-designs-living-glass/
+├── tuff-designs-living-glass/
 │   ├── SKILL.md
 │   ├── assets/
 │   │   └── tokens.css                 # 9-stop ramp, velvet, easings, glass chrome
@@ -115,7 +115,7 @@ skills/
 │       ├── navigation-rails.md        # playhead ownership, quantized scroll, phase handoffs
 │       ├── sfx-palette.md             # synthesized glassy voices, envelope feeds, mix law
 │       └── verification.md            # video capture, debug HUD, RMS tables, gotchas
-├── sigma-designs-sky-velvet/
+├── tuff-designs-sky-velvet/
 │   ├── SKILL.md
 │   ├── assets/
 │   │   └── tokens.css                 # colours, blooms, turn gradient, buttons, glass nav
@@ -126,7 +126,7 @@ skills/
 │       ├── product-visuals.md         # panels, phones, tilt, three.js phone, pain plates
 │       ├── copy-and-truth.md          # voice, never-claim lists, languages
 │       └── verification.md            # gate, browser matrix, pixel parity
-└── sigma-designs-sketchbook/
+└── tuff-designs-sketchbook/
     ├── SKILL.md
     ├── assets/
     │   ├── tokens.css                 # tokens, fonts, grid, outline headline, kicker, buttons, spark
@@ -144,40 +144,46 @@ style's `SKILL.md` names where its reference build keeps them.
 ## Install
 
 ```bash
-git clone https://github.com/s1gmamale1/Sigma-Designs.git
-cd Sigma-Designs && ./install.sh   # symlinks every skill into ~/.claude/skills and ~/.agents/skills
+git clone https://github.com/s1gmamale1/Tuff-Designs.git
+cd Tuff-Designs && ./install.sh   # symlinks every skill into ~/.claude/skills and ~/.agents/skills
 ```
 
 Re-runnable; update later with `git pull && ./install.sh`. Per skill and target:
 
 - symlink already pointing at this repo: left as is (`ok (linked)`)
 - symlink pointing elsewhere or dangling: replaced (`relinked (was -> <old>)`)
-- a symlink under a pre-rename name (`sigma-designs-dashboard`,
-  `akademiya-ai-school-design`, `sparkle-express-design`) that points at this
+- a symlink under a retired name (any `sigma-designs*` name, or
+  `akademiya-ai-school-design` / `sparkle-express-design`) that points at this
   repo or dangles into a `skills/` folder: removed (`removed renamed`)
-- an old copied `sigma-designs` folder (pre-family: `name: sigma-designs` plus
-  `orb-recipe.md`): moved to `~/.claude/skills-backup/sigma-designs.pre-family-<timestamp>`
+- an old copied `sigma-designs` folder (the July single-skill version:
+  `name: sigma-designs` plus `orb-recipe.md`): moved to
+  `~/.claude/skills-backup/sigma-designs.pre-family-<timestamp>`
   (`~/.agents/skills-backup` for Codex), outside the skills dir because backups
-  inside it still load as skills, then linked
+  inside it still load as skills
 - any other real file or folder: left alone with `skip (not ours): <path>`
 
-Per-project install instead: copy `skills/<style>` (and `skills/sigma-designs`
+Per-project install instead: copy `skills/<style>` (and `skills/tuff-designs`
 for the hub) into `<project>/.claude/skills/`.
 
 Then ask for the look — "a Glass Console admin screen", "a Sky & Velvet
-landing for our new product", "Sigma Designs hero" — and the right skill loads.
+landing for our new product", "Tuff Designs hero" — and the right skill loads.
 
 ### Renamed in 2026-12
 
-| Old skill name | New skill name |
+The repo was **Sigma Designs** (`s1gmamale1/Sigma-Designs`; GitHub redirects
+the old URL) and the styles were first named after the projects they came from.
+
+| Old skill name | Current skill name |
 |---|---|
-| `sigma-designs-dashboard` | `sigma-designs-glass-console` |
-| `akademiya-ai-school-design` | `sigma-designs-sky-velvet` |
-| `sparkle-express-design` | `sigma-designs-sketchbook` |
-| `sigma-designs-living-glass` | unchanged |
+| `sigma-designs` | `tuff-designs` (hub) |
+| `sigma-designs-dashboard` | `tuff-designs-glass-console` |
+| `sigma-designs-living-glass` | `tuff-designs-living-glass` |
+| `akademiya-ai-school-design`, then `sigma-designs-sky-velvet` | `tuff-designs-sky-velvet` |
+| `sparkle-express-design`, then `sigma-designs-sketchbook` | `tuff-designs-sketchbook` |
+| `sigma-designs-glass-console` | `tuff-designs-glass-console` |
 
 Briefs that name the reference builds ("match the Akademiya site", "like
-Sparkle Express", "match the dashboard") still route to the right style.
+Sparkle Express", "match the dashboard") and the old name ("Sigma Designs") still route to the right style.
 
 ## License
 

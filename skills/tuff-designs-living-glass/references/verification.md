@@ -1,6 +1,6 @@
 # Verification craft & gotchas
 
-Beauty claims need measurements. Every Sigma Designs delivery includes
+Beauty claims need measurements. Every Tuff Designs delivery includes
 objective proof, captured by scripted browser probes (Playwright-style).
 
 ## Proving the look

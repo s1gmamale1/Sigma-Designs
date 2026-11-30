@@ -1,6 +1,6 @@
 ---
-name: sigma-designs-sky-velvet
-description: Use when designing, building, extending or reviewing a page in the Sky & Velvet style — a pain-first B2B marketing arc that opens on a clear photographic sky, drops into dark velvet with red and violet blooms for a timed "Sound familiar?" carousel of the buyer's pains, turns back to light with a "Let's fix this." moment, then answers each pain with a real product capture on 3D phones and tilting panels, under a floating glass nav, ending on one demo action. Red on ink, velvet and paper; Poppins; multilingual (uz/ru/en) and truth-first copy. Fits B2B landing pages, product-line launches, sales-deck screens and pages sold to a decision-maker (directors, owners). Also any page that must match the Akademiya AI (akademiya.ai) school site, or when such copy risks overclaiming or a page drifts into a generic SaaS look. Part of the sigma-designs family.
+name: tuff-designs-sky-velvet
+description: Use when designing, building, extending or reviewing a page in the Sky & Velvet style — a pain-first B2B marketing arc that opens on a clear photographic sky, drops into dark velvet with red and violet blooms for a timed "Sound familiar?" carousel of the buyer's pains, turns back to light with a "Let's fix this." moment, then answers each pain with a real product capture on 3D phones and tilting panels, under a floating glass nav, ending on one demo action. Red on ink, velvet and paper; Poppins; multilingual (uz/ru/en) and truth-first copy. Fits B2B landing pages, product-line launches, sales-deck screens and pages sold to a decision-maker (directors, owners). Also any page that must match the Akademiya AI (akademiya.ai) school site, or when such copy risks overclaiming or a page drifts into a generic SaaS look. Part of the tuff-designs family.
 ---
 
 # Sky & Velvet
@@ -78,7 +78,7 @@ or capability claim until the owner gives its own Built list and offer.
 ## What's in this skill
 
 ```
-sigma-designs-sky-velvet/
+tuff-designs-sky-velvet/
 ├── SKILL.md                   ← you are here: the style, the arc, quick reference, mistakes
 ├── assets/
 │   └── tokens.css             ← colour tokens, blooms, buttons, nav glass (light + dark)
