@@ -5,6 +5,8 @@ description: Use when building or styling anything in the Apple Intelligence / I
 
 # Sigma Designs — Living Glass
 
+> Not for working app screens. A Sigma product UI that must match the Sigma Dashboard (glass pill topbar, small CSS bubble orb, opaque data cards) uses **sigma-designs-dashboard**, even when the owner says "bubble".
+
 The distilled design system from a production Apple-Intelligence-styled WebGL
 experience. Not a description of that site — a set of
 proven recipes with exact numbers that produce the look on any project.
