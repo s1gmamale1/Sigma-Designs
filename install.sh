@@ -15,7 +15,7 @@ SKIPPED=()
 
 # Skill names this repo used before (2026-12 renames: project names -> style names, then
 # Sigma Designs -> Tuff Designs). Old symlinks with these names are removed when they point at
-# this repo or dangle into a skills/ folder.
+# this checkout under either of its historical layouts.
 LEGACY_NAMES=(
   sigma-designs sigma-designs-dashboard sigma-designs-glass-console sigma-designs-living-glass
   sigma-designs-sky-velvet sigma-designs-sketchbook akademiya-ai-school-design sparkle-express-design
@@ -26,16 +26,21 @@ is_old_family_copy() {
   [ -f "$1/SKILL.md" ] && [ -f "$1/orb-recipe.md" ] && grep -qE '^name:[[:space:]]*sigma-designs[[:space:]]*$' "$1/SKILL.md"
 }
 
-for T in "$HOME/.claude/skills" "$HOME/.agents/skills"; do
+case "${1:-}" in
+  "") targets=("$HOME/.claude/skills" "$HOME/.agents/skills") ;;
+  --codex-only) targets=("$HOME/.agents/skills") ;;
+  *) echo "Usage: $0 [--codex-only]" >&2; exit 2 ;;
+esac
+[ "$#" -le 1 ] || { echo "Usage: $0 [--codex-only]" >&2; exit 2; }
+
+retire_legacy() {
+  local T="$1" BACKUP_ROOT legacy link old dest
   BACKUP_ROOT="$(dirname "$T")/skills-backup"
-  mkdir -p "$T"
-  echo
-  echo "Target: $T"
   for legacy in "${LEGACY_NAMES[@]}"; do
     link="$T/$legacy"
     if [ -L "$link" ]; then
       old="$(readlink "$link")"
-      if [ "$old" = "$REPO_SKILLS/$legacy" ] || { [ ! -e "$link" ] && [[ "$old" == */skills/"$legacy" ]]; }; then
+      if [ "$old" = "$REPO_SKILLS/$legacy" ] || [ "$old" = "${REPO_SKILLS%/skills}/$legacy" ]; then
         rm "$link"
         echo "  removed renamed (was -> $old): $legacy"
       fi
@@ -49,6 +54,20 @@ for T in "$HOME/.claude/skills" "$HOME/.agents/skills"; do
       SKIPPED+=("$link")
     fi
   done
+}
+
+# Older Codex installs also searched their private skills directory. Retire the
+# old name there, and keep one shared copy of each current skill for discovery.
+private_codex_skills="${CODEX_HOME:-$HOME/.codex}/skills"
+if [ -d "$private_codex_skills" ] && ! [ "$private_codex_skills" -ef "$HOME/.agents/skills" ]; then
+  retire_legacy "$private_codex_skills"
+fi
+
+for T in "${targets[@]}"; do
+  mkdir -p "$T"
+  echo
+  echo "Target: $T"
+  retire_legacy "$T"
   for d in "$REPO_SKILLS"/*/; do
     name="$(basename "$d")"
     src="${d%/}"

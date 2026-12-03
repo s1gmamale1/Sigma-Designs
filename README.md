@@ -1,6 +1,6 @@
 # Tuff Designs 🫧
 
-Four complete design styles, packaged as [Claude Code](https://claude.com/claude-code)
+Five complete design styles, packaged as [Claude Code](https://claude.com/claude-code)
 (and Codex) skills. Each one is distilled from a real build into recipes with
 exact numbers — tokens, type scales, component recipes, motion curves, copy
 rules and a verification procedure — so an agent can reproduce the style on a
@@ -68,21 +68,28 @@ action on navy ink. Static, self-hosted, honest — no invented clients or stats
 "build with us" pages, process pages, portfolios, idea-to-product stories.
 **Reference build:** the Sparkle Express studio site.
 
+### Paper Desk — `tuff-designs-paper-desk`
+
+A compact workspace for finding a record and acting on it. Glass is reserved for navigation; forms, charts and records use opaque paper or velvet surfaces. The primary red palette and the Fresh Lime and Glacier & Ink alternatives share one layout and one set of interaction states.
+
+Use it for a repair queue, an inventory directory, a finance statement or an approval flow. Its patterns cover chart denominators, accessible drill-downs, persistent filters and uncertain saves. [Skill and CSS recipes](skills/tuff-designs-paper-desk/SKILL.md)
+
 ## Pick a style
 
 | If you're building… | Use |
 |---|---|
-| A screen inside a working app, with real data | **Glass Console** |
+| A dense queue, approval workflow or record-based analytics workspace | **Paper Desk** |
+| A floating app console with a capsule rail and small orb | **Glass Console** |
 | A cinematic, full-dark showpiece or hero moment | **Living Glass** |
 | A product page that sells by naming the buyer's pains | **Sky & Velvet** |
 | A studio, agency or services site | **Sketchbook** |
 
-|  | Glass Console | Living Glass | Sky & Velvet | Sketchbook |
-|---|---|---|---|---|
-| Canvas | Light `#f2f2f7` / velvet `#08070d` + aurora | Velvet `#08070d` + blooms | Sky, paper `#fbfcff`, velvet `#140d17` | Paper `#f3f4f8` + grid |
-| Accent | Blue `#007aff` + semantic | 9-stop warm ramp | Red `#ec031d` | Violet `#5a3ee6` + yellow marker |
-| Type | System, 17px body | Light-first, in-shader text | Poppins | Schibsted Grotesk + Kalam |
-| Medium | CSS / React | WebGL + WebAudio | React + three.js | Static HTML |
+|  | Glass Console | Living Glass | Sky & Velvet | Sketchbook | Paper Desk |
+|---|---|---|---|---|---|
+| Canvas | Light `#f2f2f7` / velvet `#08070d` + aurora | Velvet `#08070d` + blooms | Sky, paper `#fbfcff`, velvet `#140d17` | Paper `#f3f4f8` + grid | Paper or velvet, opaque records |
+| Accent | Blue `#007aff` + semantic | 9-stop warm ramp | Red `#ec031d` | Violet `#5a3ee6` + yellow marker | Red, lime or teal |
+| Type | System, 17px body | Light-first, in-shader text | Poppins | Schibsted Grotesk + Kalam | System sans, 14px body |
+| Medium | CSS / React | WebGL + WebAudio | React + three.js | Static HTML | Web and native |
 
 Never mix two styles on one page. When a brief is ambiguous, the hub asks one
 question rather than guessing.
@@ -126,6 +133,10 @@ skills/
 │       ├── product-visuals.md         # panels, phones, tilt, three.js phone, pain plates
 │       ├── copy-and-truth.md          # voice, never-claim lists, languages
 │       └── verification.md            # gate, browser matrix, pixel parity
+├── tuff-designs-paper-desk/
+│   ├── SKILL.md
+│   ├── assets/tokens.css
+│   └── references/patterns-and-checks.md
 └── tuff-designs-sketchbook/
     ├── SKILL.md
     ├── assets/
@@ -148,13 +159,15 @@ git clone https://github.com/s1gmamale1/Tuff-Designs.git
 cd Tuff-Designs && ./install.sh   # symlinks every skill into ~/.claude/skills and ~/.agents/skills
 ```
 
-Re-runnable; update later with `git pull && ./install.sh`. Per skill and target:
+For Codex alone, run `./install.sh --codex-only`. It links the whole family in `~/.agents/skills`, which Codex sessions share across projects. It also checks `${CODEX_HOME:-~/.codex}/skills` for legacy installs and moves a recognized old copy to the adjacent `skills-backup` directory. Fresh sessions pick up the new discovery names; an already-running agent can read the installed `SKILL.md` directly.
+
+Re-runnable; update later with `git pull && ./install.sh` (or use `--codex-only` again). Per skill and target:
 
 - symlink already pointing at this repo: left as is (`ok (linked)`)
 - symlink pointing elsewhere or dangling: replaced (`relinked (was -> <old>)`)
 - a symlink under a retired name (any `sigma-designs*` name, or
   `akademiya-ai-school-design` / `sparkle-express-design`) that points at this
-  repo or dangles into a `skills/` folder: removed (`removed renamed`)
+  checkout in its current or former layout: removed (`removed renamed`). Links to other checkouts are preserved, including dangling links
 - an old copied `sigma-designs` folder (the July single-skill version:
   `name: sigma-designs` plus `orb-recipe.md`): moved to
   `~/.claude/skills-backup/sigma-designs.pre-family-<timestamp>`
